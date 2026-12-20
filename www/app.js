@@ -1,4 +1,4 @@
-window.TQ_APPVER=64;if((window.TQ_VER||0)<64)window.TQ_VER=64;
+window.TQ_APPVER=65;if((window.TQ_VER||0)<65)window.TQ_VER=65;
 
 
 (function(){var st=document.createElement("style");st.id="tq64css";st.textContent="\n@media print{\n :root,:root[data-theme],:root[data-theme=\"dark\"]{--bg:#fff!important;--surface:#fff!important;--surface2:#f3f3f3!important;--ink:#000!important;--muted:#444!important;--line:#bbb!important;--hair:#bbb!important;color-scheme:light!important}\n html,body{background:#fff!important;color:#000!important}\n #printArea,#printArea *{color:#000!important;box-shadow:none!important;text-shadow:none!important}\n #printArea th{background:#e8e8e8!important;color:#000!important;border:1px solid #999!important}\n #printArea td{background:#fff!important;border:1px solid #bbb!important}\n #printArea tfoot td,#printArea tr.tot td{background:#f0f0f0!important;font-weight:700}\n #printArea .st,#printArea [class*=\"st-\"],#printArea .badge{background:#fff!important;border:1px solid #777!important}\n #printArea .late,#printArea .st-red,#printArea .t-bad{font-weight:700}\n #printArea .ymp .ymc{background:#fff!important;border:1px solid #999!important;border-top:3px solid #444!important}\n #printArea .ymp th{background:#ececec!important}\n #printArea svg [fill=\"#0a0e27\"]{fill:#fff!important}\n #printArea svg [stroke^=\"url\"]{stroke:#222!important}\n #printArea svg [fill^=\"url\"]{fill:#222!important}\n #printArea svg rect[stroke]{stroke:#888!important}\n #printArea svg [filter]{filter:none!important}\n}\n#tmain td{vertical-align:middle}\n#tmain td.n,#tmain td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}\n#sum2 .card{padding:10px 14px 10px}\n#sum2 .card small{margin-bottom:2px}\n#sum2 .kvr b{font-size:15.5px}\n#sum2 .kvr span{font-size:11px}\n.fsbar{height:16px;border-radius:0 0 8px 8px;box-shadow:0 -1px 6px rgba(0,0,0,.08)}\n.fsbar::-webkit-scrollbar,.scroll::-webkit-scrollbar{height:12px;width:12px}\n.fsbar::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 45%,var(--surface2));border-radius:8px;border:2px solid var(--surface)}\n.fsbar::-webkit-scrollbar-thumb:hover,.scroll::-webkit-scrollbar-thumb:hover{background:var(--accent)}\n.fsbar::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track{background:var(--surface2)}\n";(document.head||document.documentElement).appendChild(st)})();
@@ -1078,7 +1078,7 @@ function ymHTML(yil,forPrint){
    +K.map(function(k){var c=d[k[0]];return'<tr'+(c.n?"":' class="z"')+'><td>'+k[1]+'</td><td class="n">'+c.n+'</td><td class="n">'+fmtTR(c.t,2)+'</td></tr>'}).join("")
    +'</tbody><tfoot><tr><td>Toplam</td><td class="n">'+t.n+'</td><td class="n">'+fmtTR(t.t,2)+'</td></tr></tfoot></table>'
    +(s[0]==="devam"&&!forPrint?'<details class="ymad"><summary>Aşama detayına göre dağılım</summary><table><tbody>'+Object.keys(X.A).sort(function(a,b){return X.A[b].t-X.A[a].t}).map(function(a){return'<tr><td>'+esc(a)+'</td><td class="n">'+X.A[a].n+'</td><td class="n">'+fmtTR(X.A[a].t,2)+'</td></tr>'}).join("")+'</tbody></table></details>':"")+'</div>'}).join("");
- h+='</div><div class="ymf">Tutarlar desteklenecek tutardır (TL). Onaylanan, tahsil bekleyenler: onaylanmış ama henüz tahsil edilmemiş başvurular. Süreç devam edenler: onay, tahsilat, iptal veya süre aşımı ile sonuçlanmamış başvurular; reddedilen dosyalar da burada gösterilir.</div>';
+ h+='</div>';
  return h;
 }
 function ymOpen(){
@@ -1115,7 +1115,6 @@ async function ymPdf(yil){
     g.strokeStyle="#e6e9f2";g.lineWidth=1;g.beginPath();g.moveTo(x+6*S,ty+rh);g.lineTo(x+cw-6*S,ty+rh);g.stroke();ty+=rh});
    g.fillStyle="#e9ecf8";g.fillRect(x+6*S,ty,cw-12*S,rh);g.fillStyle="#111";g.font="700 "+(9.5*S)+"px "+F;g.textAlign="left";g.fillText("Toplam",c1,ty+rh*0.66);g.textAlign="right";g.fillText(String(t.n),c2,ty+rh*0.66);g.fillText(fmtTR(t.t,2),c3,ty+rh*0.66);
   });
-  g.textAlign="left";g.fillStyle="#777";g.font="400 "+(8*S)+"px "+F;g.fillText("Tutarlar desteklenecek tutardır (TL). Onaylanan, tahsil bekleyenler: onaylanmış ama henüz tahsil edilmemiş başvurular. Süreç devam edenler: onay, tahsilat, iptal veya süre aşımı ile sonuçlanmamış başvurular; reddedilen dosyalar da burada gösterilir.",M,PH-M+4*S);
   var b=atob(c.toDataURL("image/jpeg",0.93).split(",")[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
   dl("Yonetim-Raporu-"+(yil||"Tum-Donemler")+"-"+new Date().toISOString().slice(0,10)+".pdf",pdfFromJpegs([{bytes:u,w:c.width,h:c.height}],842,595),"application/pdf");
  }catch(e){alert("PDF oluşturulamadı: "+((e&&e.message)||e))}
@@ -2596,20 +2595,12 @@ function aiUi(){try{$("ai-prov").value=AI.prov;$("ai-key").value=AI.key;$("ai-mo
 function aiSetup(){
  var m=$("ai-msgs");m.innerHTML="";$("ai-chips").style.display="none";
  var d=document.createElement("div");d.className="aiset";
- d.innerHTML='<h4>Asistanı 1 dakikada bağlayın (ücretsiz)</h4>'
-  +'<ol><li><b>Anahtar sayfasını aç</b> düğmesine basın ve Google hesabınızla girin.</li><li>Açılan sayfada <b>Create API key</b> (API anahtarı oluştur) düğmesine basın, çıkan anahtarı <b>kopyalayın</b>.</li><li>Buraya dönün, anahtarı aşağıya <b>yapıştırıp Bağla</b>\'ya basın.</li></ol>'
-  +'<div class="row" style="margin-top:8px"><button type="button" id="ais-open">Anahtar sayfasını aç</button></div>'
-  +'<label style="margin-top:12px">Anahtar<span style="display:flex;gap:8px"><input id="ais-key" autocomplete="off" placeholder="AIza... ile başlayan anahtar" style="flex:1;min-width:0;margin-top:5px"><button type="button" class="g" id="ais-paste" style="margin-top:5px">Yapıştır</button></span></label>'
-  +'<div class="row" style="margin-top:10px"><button type="button" id="ais-ok">Bağla</button></div><p class="note" id="ais-msg">Bunu yalnızca bir kez yaparsınız; anahtar bulut hesabınızla diğer cihazlarınıza kendiliğinden gelir.</p>'
-  +'<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h4>Yedek asistan: Groq (ücretsiz, kart gerekmez)</h4>'
-  +'<p class="note" style="margin:0 0 6px">Google\'ın ücretsiz kotası dolduğunda sorular kendiliğinden Groq\'a gider. Önerilir.</p>'
-  +'<ol><li><b>Groq anahtar sayfasını aç</b>\'a basın, Google hesabınızla girin.</li><li><b>Create API Key</b> deyin, bir ad yazın, çıkan <b>gsk_</b> ile başlayan anahtarı kopyalayın.</li><li>Aşağıya yapıştırıp <b>Groq\'u bağla</b>\'ya basın.</li></ol>'
+ d.innerHTML='<h4>Asistanı bağlayın: Groq (ücretsiz, kart gerekmez)</h4>'
+  +'<ol><li><b>Groq anahtar sayfasını aç</b> düğmesine basın, Google hesabınızla girin.</li><li><b>Create API Key</b> deyin, bir ad yazın, çıkan <b>gsk_</b> ile başlayan anahtarı kopyalayın.</li><li>Aşağıya yapıştırıp <b>Bağla</b>\'ya basın.</li></ol>'
   +'<div class="row" style="margin-top:8px"><button type="button" id="ais-gopen">Groq anahtar sayfasını aç</button></div>'
   +'<label style="margin-top:12px">Groq anahtarı<span style="display:flex;gap:8px"><input id="ais-gkey" autocomplete="off" placeholder="gsk_... ile başlayan anahtar" style="flex:1;min-width:0;margin-top:5px"><button type="button" class="g" id="ais-gpaste" style="margin-top:5px">Yapıştır</button></span></label>'
-  +'<div class="row" style="margin-top:10px"><button type="button" id="ais-gok">Groq\'u bağla</button></div><p class="note" id="ais-gmsg">'+(AI.gkey?"Groq şu an bağlı.":"")+'</p>';
+  +'<div class="row" style="margin-top:10px"><button type="button" id="ais-gok">Bağla</button></div><p class="note" id="ais-gmsg">'+(AI.gkey?"Groq şu an bağlı. Anahtarı değiştirmek için yenisini yapıştırıp Bağla'ya basın.":"Bunu yalnızca bir kez yaparsınız; anahtar bulut hesabınızla diğer cihazlarınıza kendiliğinden gelir.")+'</p>';
  m.appendChild(d);
- $("ais-open").onclick=function(){try{window.open("https://aistudio.google.com/apikey","_blank")}catch(e){location.href="https://aistudio.google.com/apikey"}};
- $("ais-paste").onclick=function(){var ms=$("ais-msg");if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){$("ais-key").value=(t||"").trim()},function(){ms.textContent="Yapıştırma izni verilmedi; kutuya uzun basıp Yapıştır deyin."});else ms.textContent="Kutuya uzun basıp Yapıştır deyin."};
  $("ais-gopen").onclick=function(){try{window.open("https://console.groq.com/keys","_blank")}catch(e){location.href="https://console.groq.com/keys"}};
  $("ais-gpaste").onclick=function(){var ms=$("ais-gmsg");if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){$("ais-gkey").value=(t||"").trim()},function(){ms.textContent="Yapıştırma izni verilmedi; kutuya uzun basıp Yapıştır deyin."});else ms.textContent="Kutuya uzun basıp Yapıştır deyin."};
  $("ais-gok").onclick=async function(){
@@ -2617,22 +2608,14 @@ function aiSetup(){
   if(!k){ms.textContent="Önce anahtarı yapıştırın.";return}
   if(!/^gsk_/.test(k)||k.length<30){ms.textContent="Groq anahtarı gsk_ ile başlar. Sayfadaki kopyala düğmesiyle tamamını kopyalayın.";return}
   var old={k:AI.gkey,m:AI.gmodel};AI.gkey=k;AI.gmodel="";ms.textContent="Groq'a bağlanılıyor...";
-  try{await groqCall(function(){return[{role:"user",parts:[{text:"Sadece 'tamam' yaz."}]}]});aiStore();aiLast({ok:1,t:Date.now(),m:"Groq · "+AI.gmodel});ms.textContent="Groq bağlandı ("+AI.gmodel+"). Gemini yanıt vermezse sorular buraya gider.";try{aiStat()}catch(e){}if(typeof syncNow==="function")syncNow()}
+  try{await groqCall(function(){return[{role:"user",parts:[{text:"Sadece 'tamam' yaz."}]}]});aiStore();aiLast({ok:1,t:Date.now(),m:"Groq · "+AI.gmodel});try{aiStat()}catch(e){}if(typeof syncNow==="function")syncNow();m.innerHTML="";aiOpen()}
   catch(x){AI.gkey=old.k;AI.gmodel=old.m;ms.textContent="Bağlanamadı: "+String((x&&x.message)||x).slice(0,240)}
- };
- $("ais-ok").onclick=async function(){
-  var k=$("ais-key").value.trim(),ms=$("ais-msg");
-  if(!k){ms.textContent="Önce anahtarı yapıştırın.";return}
-  if(k.length<20||/\s/.test(k)){ms.textContent="Anahtar eksik görünüyor. Google sayfasındaki Kopyala düğmesiyle tamamını kopyalayıp yapıştırın.";return}
-  var old={p:AI.prov,k:AI.key,m:AI.model};AI.prov="gemini";AI.key=k;ms.textContent="Google'a bağlanılıyor, uygun model aranıyor...";
-  try{await aiAuto([{role:"user",parts:[{text:"Sadece 'tamam' yaz."}]}],function(t){ms.textContent=t});aiLast({ok:1,t:Date.now(),m:AI.model});aiUi();aiStat();m.innerHTML="";aiOpen();if(typeof syncNow==="function")syncNow()}
-  catch(x){AI.prov=old.p;AI.key=old.k;AI.model=old.m;var em=String((x&&x.message)||x);ms.textContent="Bağlanamadı: "+aiErrTr(em)+" (Google'ın mesajı: "+em.slice(0,240)+")"}
  };
 }
 function aiPlus(){
  if(typeof AI==="undefined"||!$("ai-fab"))return;
  var raw=aiStore;aiStore=function(){raw();if(AI.key||AI.gkey){var u=Date.now();aiU(u);db.aicfg={p:AI.prov,k:AI.key,m:AI.model,gk:AI.gkey||"",u:u};save()}};
- var open0=aiOpen;aiOpen=function(){if(!AI.key&&!AI.gkey){$("ai-ov").style.display="flex";aiSetup();return}var s=document.querySelector("#ai-msgs .aiset");if(s)$("ai-msgs").innerHTML="";open0()};
+ var open0=aiOpen;aiOpen=function(){if(!AI.gkey){$("ai-ov").style.display="flex";aiSetup();return}var s=document.querySelector("#ai-msgs .aiset");if(s)$("ai-msgs").innerHTML="";open0()};
  var f=$("ai-fab"),g=document.querySelector(".topbar button.gear");
  f.className="aitop";f.title="Asistan";f.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l1.9 5.6a3 3 0 0 0 1.9 1.9L21.5 11.5l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 11.5l5.7-2a3 3 0 0 0 1.9-1.9z"/></svg><span>Asistan</span>';
  f.onclick=function(){aiOpen()};
@@ -2647,7 +2630,7 @@ function aiPlus(){
   w.innerHTML='<div class="sstat" id="ai-stat"></div><div class="row" style="margin:8px 0 4px"><button type="button" id="ai-wiz">Asistanı bağla (adım adım)</button></div>';
   var h=card.querySelector("h3");h.parentNode.insertBefore(w,h.nextSibling);
   $("ai-wiz").onclick=function(){$("ai-ov").style.display="flex";aiSetup()};
-  var adv=document.createElement("details");adv.innerHTML="<summary>Elle ayarla (gelişmiş)</summary>";
+  var adv=document.createElement("details");adv.style.display="none";adv.innerHTML="<summary>Elle ayarla (gelişmiş)</summary>";
   var kids=[].slice.call(card.children).filter(function(x){return x!==h&&x!==w});card.appendChild(adv);kids.forEach(function(x){adv.appendChild(x)});
  }
  aiStat();
@@ -2656,29 +2639,29 @@ function aiLast(v){try{if(v!==undefined)localStorage.setItem("tq-ailast",JSON.st
 function aiKeyBad(m){return/API key not valid|API_KEY_INVALID|key expired|API key expired|reported as leaked|PERMISSION_DENIED|anahtarı kabul etmedi/i.test(String(m||""))}
 function aiErrTr(m){
  m=String(m||"");
- if(/reported as leaked/i.test(m))return"Google bu anahtarı güvenlik nedeniyle kapatmış (sızdırılmış olarak işaretlenmiş). Yeni bir anahtar oluşturup bağlayın.";
+ if(/reported as leaked/i.test(m))return"Bu anahtar güvenlik nedeniyle kapatılmış. Yeni bir anahtar oluşturup bağlayın.";
  if(/SERVICE_DISABLED|has not been used|is disabled/i.test(m))return"Bu anahtarın projesinde Gemini API kapalı. Anahtarı aistudio.google.com/apikey sayfasından yeniden oluşturun.";
- if(aiKeyBad(m))return"Google anahtarı kabul etmiyor (geçersiz, süresi dolmuş veya silinmiş). Yeni bir anahtar oluşturup bağlayın.";
- if(/quota|exhausted|rate limit|429/i.test(m))return"Google'ın ücretsiz kullanım sınırı doldu. Biraz bekleyip tekrar deneyin; günlük sınır gece yenilenir.";
+ if(/Groq anahtarı geçersiz|invalid api key/i.test(m))return"Groq anahtarı geçersiz veya silinmiş. console.groq.com/keys sayfasından yeni anahtar oluşturup Anahtarı değiştir'e basın.";
+ if(aiKeyBad(m))return"Anahtar kabul edilmiyor (geçersiz, süresi dolmuş veya silinmiş). Yeni bir anahtar oluşturup bağlayın.";
+ if(/quota|exhausted|rate limit|429/i.test(m))return"Ücretsiz kullanım sınırı doldu. Bir dakika bekleyip tekrar deneyin; günlük sınır her gün yenilenir.";
  if(/SERVICE_DISABLED|has not been used|is disabled/i.test(m))return"Bu anahtarın projesinde Gemini API kapalı. Anahtarı aistudio.google.com/apikey sayfasından yeniden oluşturun.";
  if(/location is not supported|not available in your country/i.test(m))return"Google bu konumdan erişime izin vermiyor.";
- if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return"Google'a ulaşılamadı. İnternet bağlantısını kontrol edin.";
- if(/overloaded|503|unavailable|high demand/i.test(m))return"Google'ın sunucuları şu an yoğun. Bir dakika sonra tekrar deneyin.";
- if(/Boş yanıt/i.test(m))return"Google boş yanıt döndürdü. Soruyu biraz değiştirip tekrar deneyin.";
+ if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return"Asistana ulaşılamadı. İnternet bağlantısını kontrol edin.";
+ if(/overloaded|503|unavailable|high demand/i.test(m))return"Asistanın sunucuları şu an yoğun. Bir dakika sonra tekrar deneyin.";
+ if(/Boş yanıt/i.test(m))return"Asistan boş yanıt döndürdü. Soruyu biraz değiştirip tekrar deneyin.";
  return"Asistan yanıt vermedi.";
 }
 async function aiTest(){
  var s=$("ai-stat");if(s){s.className="sstat";s.innerHTML="<i></i><span>Bağlantı sınanıyor...</span>"}
  var c=function(){return[{role:"user",parts:[{text:"Sadece 'tamam' yaz."}]}]},errs=[];
- if(AI.key){try{await aiCall(c());aiLast({ok:1,t:Date.now(),m:AI.model});aiStat();return true}catch(e){errs.push("Gemini: "+String((e&&e.message)||e))}}
  if(AI.gkey){try{await groqCall(c);aiLast({ok:1,t:Date.now(),m:"Groq · "+AI.gmodel});aiStat();return true}catch(e){errs.push("Groq: "+String((e&&e.message)||e))}}
  aiLast({ok:0,t:Date.now(),err:errs.join("  |  ")||"Anahtar yok"});aiStat();return false;
 }
-function aiStat(){var s=$("ai-stat");if(!s)return;var on=!!(AI.key||AI.gkey),L=aiLast(),bad=on&&L&&!L.ok,when=L?new Date(L.t).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+function aiStat(){var s=$("ai-stat");if(!s)return;var on=!!AI.gkey,L=aiLast(),bad=on&&L&&!L.ok,when=L?new Date(L.t).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
  s.className="sstat "+(!on||bad?"off":"ok");
  s.innerHTML=!on?"<i></i><span><b>Asistan henüz bağlı değil.</b> Aşağıdaki düğme sizi üç adımda bağlar; ücretsizdir.</span>"
-  :bad?"<i></i><span><b>Anahtar kayıtlı ama asistan çalışmıyor</b> (son deneme "+when+"). "+esc(aiErrTr(L.err))+'<br><small style="opacity:.8">Google\'ın mesajı: '+esc(String(L.err).slice(0,220))+'</small><br><button type="button" class="s" onclick="aiTest()">Yeniden sına</button>'+(AI.gkey?"":' <button type="button" class="s" onclick="$(\'ai-ov\').style.display=\'flex\';aiSetup()">Ücretsiz Groq yedeğini bağla</button>')+'</span>'
-  :"<i></i><span><b>Asistan: "+(AI.key?"Gemini":"")+(AI.key&&AI.gkey?" + ":"")+(AI.gkey?"Groq (yedek)":"")+".</b> "+(L&&L.ok?"Son sınama başarılı ("+when+(L.m?", "+esc(L.m):"")+").":"Henüz sınanmadı.")+' <button type="button" class="s" onclick="aiTest()">Bağlantıyı sına</button></span>'}
+  :bad?"<i></i><span><b>Anahtar kayıtlı ama asistan çalışmıyor</b> (son deneme "+when+"). "+esc(aiErrTr(L.err))+'<br><small style="opacity:.8">Hata: '+esc(String(L.err).slice(0,220))+'</small><br><button type="button" class="s" onclick="aiTest()">Yeniden sına</button> <button type="button" class="s" onclick="$(\'ai-ov\').style.display=\'flex\';aiSetup()">Anahtarı değiştir</button></span>'
+  :"<i></i><span><b>Asistan bağlı (Groq).</b> "+(L&&L.ok?"Son sınama başarılı ("+when+(L.m?", "+esc(L.m):"")+").":"Henüz sınanmadı.")+' <button type="button" class="s" onclick="aiTest()">Bağlantıyı sına</button></span>'}
 
 /* ---- Gemini: anahtarın kullanabildiği en yeni Flash modelini kendiliğinden bul ---- */
 async function aiModels(key){
@@ -2862,10 +2845,10 @@ async function groqCall(build){
 }
 async function aiSend(q){
  if(AI.busy)return;q=(q||$("ai-in").value).trim();if(!q)return;
- if(!AI.key&&!AI.gkey){aiAdd("e","Önce asistanı bağlayın: Ayarlar > Yapay Zeka > Asistanı bağla.");return}
+ if(!AI.gkey){aiAdd("e","Önce asistanı bağlayın: Ayarlar > Yapay Zeka > Asistanı bağla.");return}
  $("ai-in").value="";$("ai-chips").style.display="none";aiAdd("u",q);AI.busy=true;var w=aiAdd("a","Düşünüyorum...");
  var build=function(max){return[{role:"user",parts:[{text:"KAYIT ÖZETİ (güncel):\n"+aiContext(q,max)}]},{role:"model",parts:[{text:"Anladım, kayıtları inceledim."}]}].concat(AI.hist.slice(-8),[{role:"user",parts:[{text:q}]}])};
- var order=[];if(AI.key)order.push("main");if(AI.gkey)order.push("groq");
+ var order=["groq"];
  var errs=[];
  try{
   for(var i=0;i<order.length;i++){
@@ -2873,21 +2856,21 @@ async function aiSend(q){
    try{
     var t=p==="groq"?await groqCall(build):await aiCall(build(400));
     AI.hist.push({role:"user",parts:[{text:q}]},{role:"model",parts:[{text:t}]});
-    w.innerHTML=aiFmt(t)+(i>0?'<div style="margin-top:6px;font-size:11px;opacity:.7">Bu yanıtı Groq verdi (Gemini yanıt vermedi).</div>':"");
+    w.innerHTML=aiFmt(t);
     aiLast({ok:1,t:Date.now(),m:p==="groq"?"Groq · "+AI.gmodel:AI.model});try{aiStat()}catch(x){}
     return;
    }catch(e){errs.push((p==="groq"?"Groq":"Gemini")+": "+String((e&&e.message)||e))}
   }
   var em=errs.join("  |  ");aiLast({ok:0,t:Date.now(),err:em});
   w.className="aim e";
-  w.innerHTML="<b>"+esc(aiErrTr(errs[0]))+"</b>"+(!AI.gkey?"<br>Gemini'nin ücretsiz kotası çok düşük. Yedek olarak ücretsiz Groq asistanını da bağlarsanız, Gemini yanıt vermediğinde soru oraya gider.":"")+"<br><small>Hata: "+esc(em.slice(0,400))+'</small><br><button type="button" class="s" style="margin-top:6px" onclick="$(\'ai-ov\').style.display=\'flex\';aiSetup()">Bağlantıyı kur</button>';
+  w.innerHTML="<b>"+esc(aiErrTr(errs[0]))+"</b>"+""+"<br><small>Hata: "+esc(em.slice(0,400))+'</small><br><button type="button" class="s" style="margin-top:6px" onclick="$(\'ai-ov\').style.display=\'flex\';aiSetup()">Bağlantıyı kur</button>';
   try{aiStat()}catch(x){}
  }finally{AI.busy=false;$("ai-msgs").scrollTop=1e9}
 }
 function aiOpen(){
  $("ai-ov").style.display="flex";
  if(!$("ai-msgs").children.length){
-  aiAdd("a",(AI.key||AI.gkey)?"Merhaba! Kayıtlarınız hakkında soru sorabilirsiniz. Örneğin aşağıdaki önerilerden birini seçin.":"Merhaba! Başlamak için ⚙ Ayarlar > Yapay Zeka Asistanı bölümüne API anahtarınızı girin.");
+  aiAdd("a",AI.gkey?"Merhaba! Kayıtlarınız hakkında soru sorabilirsiniz. Örneğin aşağıdaki önerilerden birini seçin.":"Merhaba! Başlamak için ⚙ Ayarlar > Yapay Zeka Asistanı bölümüne API anahtarınızı girin.");
   $("ai-chips").innerHTML=["Süresi yaklaşan dosyalar hangileri?","Durumlara göre dosya ve tutar özeti ver","Eksiklik bildirimi olan dosyaları listele","En yüksek desteğe sahip 5 dosya","Eksiklik cevabı için kısa bir dilekçe taslağı yaz"].map(function(x){return'<button type="button">'+x+"</button>"}).join("");
   $("ai-chips").style.display="flex";
   Array.prototype.forEach.call($("ai-chips").children,function(b){b.onclick=function(){aiSend(b.textContent)}});
