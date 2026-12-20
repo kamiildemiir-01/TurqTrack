@@ -1,4 +1,12 @@
-window.TQ_APPVER=62;
+window.TQ_APPVER=63;
+
+/* Windows uygulaması: pencere kapandıktan sonra klavye odağı kaybolmasın */
+function tqRefocus(hard){try{if(window.electronAPI&&window.electronAPI.refocus)window.electronAPI.refocus(!!hard)}catch(e){}}
+function tqBlur(){try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}catch(e){}}
+if(window.electronAPI){
+ document.addEventListener("mousedown",function(e){var t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]"))tqRefocus(false)},true);
+ window.addEventListener("focus",function(){tqRefocus(false)});
+}
 /* Uygulama içi pencereler: sistemin alert/confirm pencereleri Windows uygulamasında yazı kutularını kilitliyordu */
 (function(){
  function box(msg,isAsk,okT,noT){return new Promise(function(res){
@@ -9,7 +17,7 @@ window.TQ_APPVER=62;
    ov.querySelector(".tqok").textContent=okT||(isAsk?"Evet":"Tamam");
    if(isAsk)ov.querySelector(".tqno").textContent=noT||"Vazgeç";
    var prev=document.activeElement,fin=false;
-   var done=function(v){if(fin)return;fin=true;ov.remove();document.removeEventListener("keydown",k,true);try{if(prev&&prev.focus&&document.body.contains(prev)&&/INPUT|TEXTAREA|SELECT/.test(prev.tagName))prev.focus()}catch(e){}res(v)};
+   var done=function(v){if(fin)return;fin=true;tqBlur();ov.remove();tqRefocus(true);document.removeEventListener("keydown",k,true);try{if(prev&&prev.focus&&document.body.contains(prev)&&/INPUT|TEXTAREA|SELECT/.test(prev.tagName))prev.focus()}catch(e){}res(v)};
    var k=function(e){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();done(isAsk?false:undefined)}};
    document.addEventListener("keydown",k,true);
    ov.querySelector(".tqok").onclick=function(){done(isAsk?true:undefined)};
@@ -408,6 +416,7 @@ function validateRec(r){
 var draft=null;
 function editRow(id){
  var r=db.rows.filter(function(x){return x.id===id})[0];if(!r)return;
+ tqBlur();
  draft=readForm();
  $("edhost").appendChild($("form"));$("edhost").appendChild($("kurnot"));
  setForm(r);edit=id;window.__durM=0;
@@ -416,9 +425,11 @@ function editRow(id){
  var eh=$("edhost");if(!eh.dataset.w){eh.dataset.w="1";eh.addEventListener("change",edInfo);eh.addEventListener("input",function(e){clearTimeout(window.__edT);window.__edT=setTimeout(edInfo,150)})}
 }
 function closeEdit(){
+ tqBlur();
  $("newhost").appendChild($("form"));$("newhost").appendChild($("kurnot"));
  $("edov").style.display="none";clearForm();window.__durM=0;
  if(draft){setForm(draft);draft=null}
+ tqRefocus(true);
 }
 function saveRec(){
  var r=readForm(),err=validateRec(r);
