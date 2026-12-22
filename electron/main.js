@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, net, Menu, shell } = require("electron");
 const path = require("path");
+const fs = require("fs");
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 
@@ -19,7 +20,7 @@ function createWindow() {
   const w = new BrowserWindow({
     width: 1280, height: 860, backgroundColor: "#0a0e27", autoHideMenuBar: true,
     icon: path.join(__dirname, "..", "build", "icon.png"),
-    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false }
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, plugins: true }
   });
   mainWin = w;
   w.loadFile(path.join(__dirname, "..", "www", "index.html"));
@@ -40,6 +41,27 @@ ipcMain.handle("fetch-text", async (_e, url) => {
 
 ipcMain.on("tq-refocus", (e, hard) => {
   refocus(BrowserWindow.fromWebContents(e.sender), !!hard);
+});
+
+/* Evrak aç: dosyayı geçici klasöre yazar ve Windows'un varsayılan programıyla açar
+   (PDF için Acrobat / Edge vb.). Boş dönerse başarılı, değilse hata metni döner. */
+ipcMain.handle("open-file", async (_e, arg) => {
+  try {
+    const name = String((arg && arg.name) || "evrak").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 150) || "evrak";
+    const dir = path.join(app.getPath("temp"), "TurqTrack");
+    fs.mkdirSync(dir, { recursive: true });
+    let file = path.join(dir, name);
+    try { fs.writeFileSync(file, Buffer.from(arg.data)); }
+    catch (e) {
+      /* dosya açıksa (kilitliyse) farklı adla yaz */
+      const ext = path.extname(name), base = path.basename(name, ext);
+      file = path.join(dir, base + "-" + Date.now() + ext);
+      fs.writeFileSync(file, Buffer.from(arg.data));
+    }
+    return await shell.openPath(file);
+  } catch (e) {
+    return String((e && e.message) || e);
+  }
 });
 
 app.on("second-instance", () => {
