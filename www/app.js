@@ -1,4 +1,4 @@
-window.TQ_APPVER=72;if((window.TQ_VER||0)<72)window.TQ_VER=72;
+window.TQ_APPVER=73;if((window.TQ_VER||0)<73)window.TQ_VER=73;
 
 
 (function(){var st=document.createElement("style");st.id="tq64css";st.textContent="\n@media print{\n :root,:root[data-theme],:root[data-theme=\"dark\"]{--bg:#fff!important;--surface:#fff!important;--surface2:#f3f3f3!important;--ink:#000!important;--muted:#444!important;--line:#bbb!important;--hair:#bbb!important;color-scheme:light!important}\n html,body{background:#fff!important;color:#000!important}\n #printArea,#printArea *{color:#000!important;box-shadow:none!important;text-shadow:none!important}\n #printArea th{background:#e8e8e8!important;color:#000!important;border:1px solid #999!important}\n #printArea td{background:#fff!important;border:1px solid #bbb!important}\n #printArea tfoot td,#printArea tr.tot td{background:#f0f0f0!important;font-weight:700}\n #printArea .st,#printArea [class*=\"st-\"],#printArea .badge{background:#fff!important;border:1px solid #777!important}\n #printArea .late,#printArea .st-red,#printArea .t-bad{font-weight:700}\n #printArea .ymp .ymc{background:#fff!important;border:1px solid #999!important;border-top:3px solid #444!important}\n #printArea .ymp th{background:#ececec!important}\n #printArea svg [fill=\"#0a0e27\"]{fill:#fff!important}\n #printArea svg [stroke^=\"url\"]{stroke:#222!important}\n #printArea svg [fill^=\"url\"]{fill:#222!important}\n #printArea svg rect[stroke]{stroke:#888!important}\n #printArea svg [filter]{filter:none!important}\n}\n#tmain td{vertical-align:middle}\n#tmain td.n,#tmain td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}\n#sum2 .card{padding:10px 14px 10px}\n#sum2 .card small{margin-bottom:2px}\n#sum2 .kvr b{font-size:15.5px}\n#sum2 .kvr span{font-size:11px}\n.fsbar{height:16px;border-radius:0 0 8px 8px;box-shadow:0 -1px 6px rgba(0,0,0,.08)}\n.fsbar::-webkit-scrollbar,.scroll::-webkit-scrollbar{height:12px;width:12px}\n.fsbar::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 45%,var(--surface2));border-radius:8px;border:2px solid var(--surface)}\n.fsbar::-webkit-scrollbar-thumb:hover,.scroll::-webkit-scrollbar-thumb:hover{background:var(--accent)}\n.fsbar::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track{background:var(--surface2)}\n";(document.head||document.documentElement).appendChild(st)})();
@@ -1114,6 +1114,13 @@ if(window.electronAPI){
   }).catch(function(e){alert("Dosya açılamadı: "+((e&&e.message)||e))});
  };
 }
+/* Evrak bağlantıları (/_blob/...) uygulama içinde openDoc ile açılır */
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a[href^="/_blob/"]'):null;if(!a)return;
+ e.preventDefault();e.stopPropagation();
+ var id=decodeURIComponent(a.getAttribute("href").slice(7));
+ try{(window.openDoc||openDoc)(id)}catch(x){alert("Dosya açılamadı: "+((x&&x.message)||x))}
+},true);
 /* ---- Hızlı filtreler, toplamlar, kısayollar, kaydı çoğalt ---- */
 var QF="all";
 function qfDue(r){var o=[];if(sbaAktif(r)&&r.sba)o.push(days(r.sba));if(ekAktif(r)&&r.ebs)o.push(days(r.ebs));return o}
